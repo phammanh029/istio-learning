@@ -36,4 +36,6 @@ This is the node proxy component of istio ambient mesh. It runs on each node and
 `helm install ztunnel istio/ztunnel -n istio-system --wait`
 
 ### Install gateway
-`helm install istio-ingress istio/gateway -n istio-ingress --create-namespace --wait`
+
+(We need to remove `--wait` flag here because running it local won't have a LoadBalancer IP to wait for.)
+`helm install istio-ingress istio/gateway -n istio-ingress --create-namespace`
